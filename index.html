@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Cá Nhân - Nguyễn Văn A</title>
+    <style>
+        /* Modern Minimalist CSS Reset & Variables */
+        :root {
+            --primary-color: #1e5631; /* Màu xanh lá chủ đạo từ yêu cầu */
+            --primary-hover: #2e7d46;
+            --secondary-color: #2d3748;
+            --bg-color: #fafbf9;
+            --card-bg: #ffffff;
+            --text-main: #4a5568;
+            --text-dark: #1a202c;
+            --border-color: #e2e8f0;
+            --accent-bg: #edf2f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e5631 0%, #11331c 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+
+        /* Global Section Styling */
+        section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #edf2f7;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        /* Section 1: Giới thiệu */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .intro-block h3 {
+            color: var(--text-dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .intro-block ul {
+            list-style-type: none;
+        }
+
+        .intro-block ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .intro-block ul li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* Section 2: Dự án */
+        .projects-intro {
+            margin-bottom: 25px;
+            font-style: italic;
+            color: #718096;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        .project-card h4 {
+            color: var(--text-dark);
+            font-size: 17px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .project-detail {
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .project-detail strong {
+            color: var(--text-dark);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .project-links {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: var(--accent-bg);
+            color: var(--secondary-color);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-link:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* Section 3: Tổng kết */
+        .conclusion-block {
+            margin-bottom: 25px;
+        }
+
+        .conclusion-block h3 {
+            color: var(--text-dark);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .conclusion-block ul {
+            list-style: none;
+        }
+
+        .conclusion-block ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .conclusion-block ul li::before {
+            content: "✓";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: #a0aec0;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+        }
+
+        footer p {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            section {
+                padding: 25px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">My Portfolio</a>
+            <nav>
+                <ul>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#du-an">Dự án</a></li>
+                    <li><a href="#tong-ket">Tổng kết</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Khu vực Hero Banner -->
+    <div class="hero">
+        <h1>PORTFOLIO CÁ NHÂN</h1>
+        <p>Nơi lưu trữ sản phẩm, học tập và định hướng phát triển cá nhân kỹ năng số</p>
+    </div>
+
+    <!-- Nội dung chính -->
+    <main>
+
+        <!-- 1. Trang Giới thiệu -->
+        <section id="gioi-thieu">
+            <h2>1. Trang Giới thiệu</h2>
+            <div class="intro-grid">
+                <div class="intro-block">
+                    <h3>Về bản thân</h3>
+                    <ul>
+                        <li><strong>Họ và tên:</strong> Nguyễn Văn A <!-- Thay đổi thông tin tại đây --></li>
+                        <li><strong>Ngành học:</strong> Công nghệ thông tin / Kinh tế / Ngôn ngữ...</li>
+                        <li><strong>Sở thích:</strong> Đọc sách, nghiên cứu công nghệ, phát triển nội dung số.</li>
+                    </ul>
+                </div>
+                
+                <div class="intro-block">
+                    <h3>Mục tiêu học tập & Định hướng phát triển</h3>
+                    <ul>
+                        <li>Nắm vững các kiến thức nền tảng về công nghệ và môi trường số.</li>
+                        <li>Phát triển kỹ năng tự học, khai thác thông tin và ứng dụng AI vào thực tế công việc.</li>
+                        <li>Định hướng trở thành một chuyên gia có tư duy số và khả năng thích ứng cao.</li>
+                    </ul>
+                </div>
+
+                <div class="intro-block">
+                    <h3>Mục tiêu của Portfolio này</h3>
+                    <ul>
+                        <li>Thể hiện các kỹ năng số đã tích lũy qua các bài học và bài tập thực hành.</li>
+                        <li>Lưu trữ sản phẩm cá nhân một cách khoa học để dễ dàng truy cập, kiểm tra và chia sẻ.</li>
+                        <li>Tạo dấu ấn cá nhân và làm căn cứ đánh giá kết quả học tập dự án.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Trang Dự án -->
+        <section id="du-an">
+            <h2>2. Trang Dự án</h2>
+            <p class="projects-intro">Tập hợp và trình bày các bài tập đã hoàn thành trong quá trình học tập:</p>
+            
+            <div class="projects-grid">
+                
+                <!-- Bài tập 1 -->
+                <div class="project-card">
+                    <h4>Bài tập 1 - Bài 1: Máy tính và các thiết bị ngoại vi</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Hiểu rõ cấu trúc máy tính và cách kết nối, vận hành các thiết bị ngoại vi hiệu quả.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Tìm hiểu phần cứng, phân loại thiết bị vào/ra và thực hành tối ưu hóa hiệu suất thiết bị.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-1.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Hình ảnh</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 2 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 2: Khai thác dữ liệu và thông tin</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Thành thạo kỹ năng tìm kiếm, chọn lọc và phân tích dữ liệu từ các nguồn đáng tin cậy.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Sử dụng các bộ lọc nâng cao, đánh giá tính chính xác của thông tin và tổng hợp báo cáo.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-2.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Đường link</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 3 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 3: Tổng quan về trí tuệ nhân tạo</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Nắm bắt các khái niệm cơ bản về AI và cách ứng dụng các công cụ AI hỗ trợ công việc.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Nghiên cứu lịch sử AI, trải nghiệm các mô hình ngôn ngữ lớn và đưa ra đánh giá thực tiễn.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-3.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Video</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 4 -->
+                <div class="project-card">
+                    <h4>Bài tập 3 - Bài 4: Giao tiếp và hợp tác trong môi trường số</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Phát triển kỹ năng làm việc nhóm từ xa và sử dụng các nền tảng tương tác số an toàn.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Thiết lập không gian làm việc chung, phân công nhiệm vụ và phối hợp hoàn thành dự án nhóm.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-4.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Đường link</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 5 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 5: Sáng tạo nội dung số</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Thiết kế và xây dựng các ấn phẩm số truyền thông đa phương tiện hấp dẫn.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Lên ý tưởng kịch bản, sử dụng các công cụ thiết kế đồ họa/video để hoàn thiện sản phẩm.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-5.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Hình ảnh</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 6 -->
+                <div class="project-card">
+                    <h4>Bài tập 4 - Bài 6: An toàn và liêm chính học thuật trong môi trường số</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu:</strong> Hiểu rõ luật bản quyền, cách trích dẫn nguồn hợp lệ và bảo vệ an toàn thông tin cá nhân.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Tóm tắt quá trình:</strong> Phân tích các tình huống vi phạm bản quyền, thực hành trích dẫn chuẩn APA/IEEE và cài đặt bảo mật tài khoản.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-6.pdf" target="_blank" class="btn-link">File PDF</a>
+                        <a href="#" class="btn-link">Đường link</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Trang Tổng kết -->
+        <section id="tong-ket">
+            <h2>3. Trang Tổng kết</h2>
+            
+            <div class="conclusion-block">
+                <h3>Trải nghiệm & Cảm nhận cá nhân</h3>
+                <ul>
+                    <li>Quá trình xây dựng Portfolio giúp bản thân nhìn nhận rõ ràng hơn tiến độ và kết quả học tập của mình.</li>
+                    <li>Việc tự tay thiết kế và tổng hợp sản phẩm mang lại cảm giác chủ động và hứng thú lớn với các kỹ năng số.</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-block">
+                <h3>Kiến thức & Kỹ năng quan trọng đã học</h3>
+                <ul>
+                    <li>Kỹ năng khai thác thông tin chuẩn xác và ứng dụng AI thông minh.</li>
+                    <li>Tư duy thiết kế nội dung số trực quan và tuân thủ chặt chẽ liêm chính học thuật.</li>
+                    <li>Sử dụng thành thạo các công cụ làm việc và cộng tác trực tuyến trực quan.</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-block">
+                <h3>Điểm tâm đắc & Thách thức đối mặt</h3>
+                <ul>
+                    <li><strong>Tâm đắc:</strong> Hoàn thiện được một website Portfolio cá nhân chỉn chu, có hệ thống lưu trữ khoa học để chia sẻ với thầy cô, bạn bè.</li>
+                    <li><strong>Thách thức:</strong> Gặp khó khăn ban đầu trong việc quản lý thời gian và học cách cấu trúc code HTML/CSS, nhưng đã vượt qua nhờ kiên trì thực hành.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 - Portfolio Dự Án Cá Nhân. Tất cả các quyền được bảo lưu.</p>
+        <p style="font-size: 12px; margin-top: 5px; color: #718096;">Ghi chú: Sinh viên cần đính kèm link PDF bài tập dự án tương ứng vào các thẻ link trước khi nộp bài.</p>
+    </footer>
+
+</body>
+</html>
