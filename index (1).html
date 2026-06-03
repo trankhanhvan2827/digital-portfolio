@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Portfolio - Nguyễn Văn A</title>
+    <style>
+        /* Modern Tech & AI CSS Design Variables */
+        :root {
+            --bg-dark: #07070e; /* Nền không gian số siêu tối */
+            --bg-card: rgba(18, 18, 32, 0.75); /* Thẻ hiệu ứng kính mờ */
+            --primary-neon: #00ff88; /* Xanh neon Cyberpunk/AI */
+            --accent-cyan: #00ffff; /* Xanh cyan bổ trợ công nghệ */
+            --text-main: #f0f0f5; /* Chữ trắng sáng dễ đọc */
+            --text-dim: #9ca3af; /* Chữ xám mờ cho nội dung phụ */
+            --border-tech: rgba(0, 255, 136, 0.2); /* Viền phát sáng nhẹ */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            /* Tạo mạng lưới ma trận mờ phía sau nền */
+            background-image: 
+                linear-gradient(rgba(7, 7, 14, 0.95), rgba(7, 7, 14, 0.95)),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M60 0H0v60h60V0zM1 1h58v58H1V1z' fill='%2300ff88' fill-opacity='0.03'/%3E%3C/svg%3E");
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        /* Header & Navigation - Glassmorphism */
+        header {
+            background: rgba(10, 10, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-tech);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary-neon);
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-neon);
+            text-shadow: 0 0 8px var(--primary-neon);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-neon);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--primary-neon);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Cyber Section */
+        .hero {
+            text-align: center;
+            padding: 110px 20px 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 255, 136, 0.08);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-neon) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .hero p {
+            font-size: 19px;
+            color: var(--text-dim);
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 20px 20px 80px 20px;
+        }
+
+        /* Section Container Styles */
+        section {
+            background-color: var(--bg-card);
+            padding: 45px;
+            border-radius: 16px;
+            border: 1px solid var(--border-tech);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            margin-bottom: 50px;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        section:hover {
+            border-color: rgba(0, 255, 136, 0.4);
+            box-shadow: 0 15px 40px rgba(0, 255, 136, 0.08);
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 26px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-neon), var(--accent-cyan));
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        /* Section 1: Giới thiệu */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .intro-block {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-neon);
+        }
+
+        .intro-block h3 {
+            color: var(--primary-neon);
+            font-size: 19px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .intro-block ul {
+            list-style-type: none;
+        }
+
+        .intro-block ul li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .intro-block ul li::before {
+            content: "▹";
+            color: var(--accent-cyan);
+            font-weight: bold;
+            font-size: 16px;
+            position: absolute;
+            left: 5px;
+            top: -1px;
+        }
+
+        /* Section 2: Dự án Grid */
+        .projects-intro {
+            margin-bottom: 30px;
+            font-size: 16px;
+            color: var(--text-dim);
+            border-left: 2px solid var(--accent-cyan);
+            padding-left: 12px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: rgba(10, 10, 18, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(18, 18, 32, 0.9);
+            border-color: var(--primary-neon);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.12);
+        }
+
+        .project-card h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .project-detail {
+            font-size: 14.5px;
+            color: var(--text-dim);
+            margin-bottom: 15px;
+        }
+
+        .project-detail strong {
+            color: var(--accent-cyan);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .project-links {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--primary-neon);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            transition: all 0.2s ease;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .btn-link:hover {
+            background-color: rgba(0, 255, 136, 0.1);
+            border-color: var(--primary-neon);
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Section 3: Tổng kết */
+        .conclusion-block {
+            margin-bottom: 30px;
+        }
+
+        .conclusion-block h3 {
+            color: var(--accent-cyan);
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .conclusion-block ul {
+            list-style: none;
+        }
+
+        .conclusion-block ul li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            color: var(--text-dim);
+            position: relative;
+        }
+
+        .conclusion-block ul li::before {
+            content: "⚡";
+            color: var(--primary-neon);
+            font-size: 13px;
+            position: absolute;
+            left: 2px;
+            top: 2px;
+        }
+
+        /* Footer Element */
+        footer {
+            background-color: #040408;
+            color: #555866;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        footer p {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul li {
+                margin: 0 12px;
+            }
+            section {
+                padding: 25px;
+            }
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Điều Hướng Công Nghệ -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">&lt;AI.PORTFOLIO&gt;</a>
+            <nav>
+                <ul>
+                    <li><a href="#gioi-thieu">Giới thiệu</a></li>
+                    <li><a href="#du-an">Dự án</a></li>
+                    <li><a href="#tong-ket">Tổng kết</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner Không Gian Số -->
+    <div class="hero">
+        <h1>PORTFOLIO KỸ THUẬT SỐ CÁ NHÂN</h1>
+        <p>Hệ thống lưu trữ dữ liệu sản phẩm học tập và định hướng phát triển năng lực số</p>
+    </div>
+
+    <!-- Nội dung chính -->
+    <main>
+
+        <!-- 1. Trang Giới thiệu -->
+        <section id="gioi-thieu">
+            <h2>01 // HỒ SƠ NĂNG LỰC SỐ</h2>
+            <div class="intro-grid">
+                <div class="intro-block">
+                    <h3>Thông tin định danh</h3>
+                    <ul>
+                        <li><strong>Họ và tên học viên:</strong> Nguyễn Văn A <!-- Thay thế thông tin của bạn ở đây --></li>
+                        <li><strong>Chuyên ngành/Lớp:</strong> Công nghệ số & Trí tuệ nhân tạo</li>
+                        <li><strong>Kỹ năng cốt lõi:</strong> Phân tích dữ liệu, ứng dụng AI, Sáng tạo nội dung số đa phương tiện.</li>
+                    </ul>
+                </div>
+                
+                <div class="intro-block">
+                    <h3>Mục tiêu học tập & Định hướng tương lai</h3>
+                    <ul>
+                        <li>Nghiên cứu sâu rộng và làm chủ các công cụ chuyển đổi số hiện đại.</li>
+                        <li>Tích hợp và tối ưu hóa quy trình làm việc thông qua Trí tuệ nhân tạo (AI Generative).</li>
+                        <li>Định hướng trở thành nhân sự số thích ứng nhanh với sự thay đổi của kỷ nguyên mới.</li>
+                    </ul>
+                </div>
+
+                <div class="intro-block">
+                    <h3>Mục đích thiết lập Portfolio</h3>
+                    <ul>
+                        <li>Minh chứng thực tế cho toàn bộ quá trình thực hành, rèn luyện kỹ năng.</li>
+                        <li>Xây dựng kho lưu trữ số tập trung, khoa học và dễ dàng truy xuất thông tin từ xa.</li>
+                        <li>Thiết lập nền tảng thương hiệu cá nhân chuyên nghiệp gửi tới hội đồng đánh giá.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Trang Dự án -->
+        <section id="du-an">
+            <h2>02 // KHO LƯU TRỮ DỰ ÁN & BÀI TẬP</h2>
+            <p class="projects-intro">Danh sách hệ thống 06 module bài tập dự án số hóa cốt lõi đã hoàn thành:</p>
+            
+            <div class="projects-grid">
+                
+                <!-- Bài tập 1 -->
+                <div class="project-card">
+                    <h4>Bài tập 1 - Bài 1: Máy tính và các thiết bị ngoại vi</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Hiểu rõ kiến trúc phần cứng máy tính và cơ chế tương tác thông minh của thiết bị ngoại vi.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Phân tích cấu trúc hệ thống, phân loại linh kiện và lập sơ đồ tối ưu hóa thiết bị.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-1.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[IMAGE_ASSET]</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 2 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 2: Khai thác dữ liệu và thông tin</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Làm chủ kỹ thuật tìm kiếm nâng cao, bộ lọc thông minh và phân tích nguồn thông tin số tin cậy.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Áp dụng cú pháp tìm kiếm chuyên sâu, thẩm định dữ liệu gốc và tổng hợp báo cáo trực quan.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-2.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[DATA_LINK]</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 3 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 3: Tổng quan về trí tuệ nhân tạo</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Tiếp cận nền tảng AI, hiểu nguyên lý học máy và kỹ năng tương tác với mô hình ngôn ngữ lớn.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Thực hành kỹ nghệ tạo câu lệnh (Prompt Engineering), ứng dụng các Chatbot AI để xử lý bài toán thực tế.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-3.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[VIDEO_DEMO]</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 4 -->
+                <div class="project-card">
+                    <h4>Bài tập 3 - Bài 4: Giao tiếp và hợp tác trong môi trường số</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Phát triển kỹ năng cộng tác làm việc nhóm, quản lý dự án linh hoạt trên các không gian đám mây.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Đồng bộ hóa tài liệu từ xa, phân chia luồng công việc thời gian thực và vận hành phòng làm việc ảo.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-4.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[WORKSPACE_URL]</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 5 -->
+                <div class="project-card">
+                    <h4>Bài tập 2 - Bài 5: Sáng tạo nội dung số</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Ứng dụng tư duy thẩm mỹ và công cụ thiết kế đa phương tiện để truyền tải thông điệp số ấn tượng.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Biên tập kịch bản nội dung, sử dụng phần mềm đồ họa vector/video và xuất bản ấn phẩm hoàn chỉnh.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-5.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[MEDIA_GALLERY]</a>
+                    </div>
+                </div>
+
+                <!-- Bài tập 6 -->
+                <div class="project-card">
+                    <h4>Bài tập 4 - Bài 6: An toàn và liêm chính học thuật</h4>
+                    <div class="project-detail">
+                        <strong>Mục tiêu module:</strong> Thấu hiểu luật sở hữu trí tuệ, tiêu chuẩn trích dẫn khoa học và bảo vệ danh tính số an toàn.
+                    </div>
+                    <div class="project-detail">
+                        <strong>Quá trình xử lý:</strong> Kiểm tra trùng lặp, mã hóa bảo mật thông tin cá nhân và thiết lập quy trình trích dẫn chuẩn APA.
+                    </div>
+                    <div class="project-links">
+                        <a href="san-pham/bai-tap-6.pdf" target="_blank" class="btn-link">[FILE.PDF]</a>
+                        <a href="#" class="btn-link">[VERIFY_LINK]</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Trang Tổng kết -->
+        <section id="tong-ket">
+            <h2>03 // ĐÁNH GIÁ & TỔNG KẾT HÀNH TRÌNH</h2>
+            
+            <div class="conclusion-block">
+                <h3>Trải nghiệm & Cảm nhận cá nhân</h3>
+                <ul>
+                    <li>Quá trình tự phát triển mã nguồn website giúp nâng cao tư duy logic và hiểu rõ cách vận hành của thế giới Internet.</li>
+                    <li>Sự chủ động trong việc số hóa dữ liệu mang lại trải nghiệm học tập hiện đại, kích thích tinh thần tự nghiên cứu công nghệ mới.</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-block">
+                <h3>Kiến thức & Kỹ năng cốt lõi thu hoạch</h3>
+                <ul>
+                    <li>Kỹ năng lập trình giao diện Web cơ bản (HTML5 & CSS3 mã hóa tối ưu).</li>
+                    <li>Năng lực làm việc phối hợp với các trợ lý AI để nâng cấp chất lượng sản phẩm học thuật.</li>
+                    <li>Tư duy tổ chức dữ liệu hệ thống thông minh, tuân thủ nghiêm ngặt tính liêm chính số.</li>
+                </ul>
+            </div>
+
+            <div class="conclusion-block">
+                <h3>Điểm tâm đắc & Thách thức vượt qua</h3>
+                <ul>
+                    <li><strong>Điểm tâm đắc nhất:</strong> Xây dựng thành công một Portfolio Dark Mode mang đậm kiến trúc AI/Công nghệ tương lai và triển khai hoạt động trực tuyến trên máy chủ GitHub thành công.</li>
+                    <li><strong>Thách thức & Giải pháp:</strong> Ban đầu việc viết code và tinh chỉnh các hiệu ứng phát sáng (Glow effect) khá phức tạp, nhưng nhờ tận dụng công cụ AI hỗ trợ phân tích sửa lỗi, bản thân đã làm chủ được mã nguồn này.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Công nghệ -->
+    <footer>
+        <p>© 2026 :: Toàn bộ hệ thống mã nguồn được mã hóa và lưu trữ độc quyền bởi Học viên.</p>
+        <p style="font-size: 11px; margin-top: 6px; color: #3b3d4a;">Hệ thống tối ưu hóa hoàn toàn cho GitHub Pages deployment.</p>
+    </footer>
+
+</body>
+</html>
